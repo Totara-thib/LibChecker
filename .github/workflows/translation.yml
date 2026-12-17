@@ -4,8 +4,6 @@ on:
   workflow_dispatch:
   push:
     branches: [ master, tmp-ci-run ]
-    paths:
-      - app/src/main/res/values/strings.xml
   schedule:
     - cron: '0 0 * * *'
 

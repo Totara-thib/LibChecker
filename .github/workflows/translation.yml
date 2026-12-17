@@ -3,7 +3,7 @@ name: Crowdin Action
 on:
   workflow_dispatch:
   push:
-    branches: [ master ]
+    branches: [ master, tmp-ci-run ]
     paths:
       - app/src/main/res/values/strings.xml
   schedule:
@@ -16,7 +16,6 @@ permissions:
 jobs:
   synchronize-with-crowdin:
     runs-on: ubuntu-latest
-    if: github.repository == 'LibChecker/LibChecker'
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -24,6 +23,7 @@ jobs:
           persist-credentials: false
 
       - name: crowdin action
+        if: false
         uses: crowdin/github-action@v3.6.1
         with:
           # Upload and download translation settings
